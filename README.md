@@ -1,67 +1,120 @@
 # Orqly
 
-Orqly is an operational infrastructure platform for AI workflows and autonomous agents.
+Operational infrastructure for AI workflows and autonomous agents.
 
-This repository is a scalable monorepo foundation focused on developer experience, modularity, and contributor-friendly architecture.
+Orqly is an open-source platform for building, executing, tracing, and debugging AI workflows visually.
 
-## Monorepo Layout
+The platform combines:
 
-```text
-orqly/
-├── apps/
-│   ├── web/                # Next.js App Router frontend
-│   └── api/                # FastAPI backend
-├── packages/
-│   ├── ui/                 # Shared UI primitives
-│   ├── shared-types/       # Shared TypeScript contracts
-│   ├── workflow-engine/    # Workflow execution domain logic
-│   ├── nodes/              # Node definitions/registry
-│   └── sdk/                # Client SDK foundations
-├── docs/
-├── docker/
-├── .cursor/
-├── .github/
-├── package.json
-├── pnpm-workspace.yaml
-├── turbo.json
-└── tsconfig.base.json
+- workflow orchestration
+- execution infrastructure
+- observability
+- multi-tenant architecture
+- developer tooling
+
+into a modern AI operations platform.
+
+---
+
+## Features
+
+### Workflow Builder
+
+- Visual node-based editor
+- Drag-and-drop workflow creation
+- Extensible node architecture
+
+### Execution Engine
+
+- Async workflow execution
+- Execution state tracking
+- Retry-ready architecture
+
+### Observability
+
+- Step-by-step execution tracing
+- Token and latency tracking
+- Structured execution logs
+
+### Infrastructure
+
+- Multi-tenant ready architecture
+- FastAPI backend
+- Next.js frontend
+- PostgreSQL + Redis
+
+---
+
+## Tech Stack
+
+### Frontend
+
+- Next.js
+- TypeScript
+- TailwindCSS
+- React Flow
+- Zustand
+
+### Backend
+
+- FastAPI
+- SQLAlchemy 2
+- PostgreSQL
+- Redis
+- Celery
+
+---
+
+## Monorepo Structure
+
+```txt
+apps/
+  web/
+  api/
+
+packages/
+  ui/
+  shared-types/
+  workflow-engine/
+  nodes/
+  sdk/
 ```
 
-## Stack
+---
 
-- **Package manager**: pnpm workspaces
-- **Build orchestration**: Turborepo
-- **Frontend**: Next.js (App Router), TypeScript, TailwindCSS, ESLint
-- **Backend**: FastAPI (async-first, modular architecture)
-- **Infra local dev**: Docker Compose (PostgreSQL + Redis)
+## Development
 
-## Quick Start
-
-### 1) Install dependencies
+### Start Local Development
 
 ```bash
 pnpm install
+docker compose up
 ```
 
-### 2) Run development mode
+---
 
-```bash
-pnpm dev
-```
+## Roadmap
 
-### 3) Useful scripts
+- [x] Monorepo setup
+- [x] Workflow editor foundation
+- [x] FastAPI backend architecture
+- [ ] Workflow execution engine
+- [ ] Observability dashboard
+- [ ] Multi-tenant support
+- [ ] Sandbox execution
 
-- `pnpm dev` - run all package dev servers via Turbo
-- `pnpm build` - build all buildable workspaces
-- `pnpm lint` - run lint tasks across workspaces
-- `pnpm format` - run format tasks across workspaces
+---
 
 ## Contributing
 
-- Keep modules focused and small.
-- Place business logic in services/repositories (not route handlers).
-- Reuse shared contracts from `packages/shared-types`.
-- Prefer explicit types and predictable boundaries.
+Contributions are welcome.
 
-Detailed conventions live in `.cursor/rules`.
+Please read:
 
+- docs/contributing/contributing.md
+
+---
+
+## License
+
+MIT
