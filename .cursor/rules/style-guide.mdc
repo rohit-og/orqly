@@ -1,0 +1,175 @@
+---
+alwaysApply: true
+---
+
+# Orqly Style Guide
+
+## General Philosophy
+
+Code should prioritize:
+
+- readability
+- maintainability
+- modularity
+- clarity
+
+Avoid clever code.
+
+Prefer explicit implementations.
+
+---
+
+# Naming Rules
+
+Use descriptive names.
+
+Good:
+
+- executeWorkflow
+- createExecutionTrace
+
+Bad:
+
+- run()
+- dataHandler()
+
+---
+
+# File Size Rules
+
+Avoid excessively large files.
+
+Preferred:
+
+- under 300 lines
+
+Split by responsibility.
+
+---
+
+# Function Rules
+
+Functions should:
+
+- do one thing
+- be composable
+- avoid side effects
+
+---
+
+# Comment Rules
+
+Write comments for:
+
+- architectural reasoning
+- non-obvious logic
+- workflow behavior
+
+Avoid useless comments.
+
+Bad:
+
+- increment counter
+
+Good:
+
+- explains retry edge case
+
+---
+
+# Type Safety
+
+Prefer:
+
+- strict typing
+- interfaces
+- schemas
+
+Avoid:
+
+- any
+- implicit types
+
+---
+
+# Error Handling
+
+Never silently swallow errors.
+
+Always:
+
+- log
+- trace
+- surface meaningful context
+
+---
+
+# Frontend Style
+
+Prefer:
+
+- composable components
+- clean layouts
+- minimal UI clutter
+
+Avoid:
+
+- deeply nested JSX
+- duplicated UI logic
+
+---
+
+# Backend Style
+
+Prefer:
+
+- service abstractions
+- repository patterns
+- structured responses
+
+Avoid:
+
+- giant route files
+- business logic in controllers
+
+---
+
+# Git Rules
+
+Commit messages should be clear.
+
+Good:
+
+- feat: add execution trace persistence
+- fix: retry failed provider calls
+
+Bad:
+
+- update stuff
+- fixes
+
+---
+
+# Documentation Rules
+
+Complex systems must include:
+
+- diagrams
+- markdown docs
+- examples
+
+Architecture clarity matters.
+
+---
+
+# Contributor Experience
+
+Code should feel approachable.
+
+Favor:
+
+- consistency
+- predictable structure
+- self-documenting modules
+
+This is an open-source-first project.

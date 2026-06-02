@@ -1,0 +1,161 @@
+---
+alwaysApply: true
+---
+
+# Orqly Database Rules
+
+## Database Stack
+
+Primary database:
+
+- PostgreSQL
+
+Caching and queue broker:
+
+- Redis
+
+---
+
+# Multi-Tenancy Rules
+
+Every tenant-owned table must include:
+
+- tenant_id
+
+Tenant isolation is mandatory.
+
+---
+
+# Core Tables
+
+Core entities:
+
+- tenants
+- users
+- workflows
+- workflow_versions
+- nodes
+- executions
+- execution_steps
+- logs
+- api_keys
+
+---
+
+# Naming Rules
+
+Use:
+
+- snake_case
+- plural table names
+
+Examples:
+
+- workflow_executions
+- execution_steps
+
+---
+
+# Primary Keys
+
+Use:
+
+- UUIDs
+
+Avoid integer IDs.
+
+---
+
+# Audit Columns
+
+Every major table must include:
+
+- created_at
+- updated_at
+
+Execution tables should also include:
+
+- started_at
+- completed_at
+
+---
+
+# Execution Persistence
+
+Workflow execution state must be persisted.
+
+Execution records must survive:
+
+- crashes
+- retries
+- restarts
+
+---
+
+# Indexing Rules
+
+Index:
+
+- tenant_id
+- workflow_id
+- execution_id
+- created_at
+
+Performance matters for telemetry queries.
+
+---
+
+# JSON Usage
+
+Use JSONB for:
+
+- workflow graphs
+- node configs
+- execution metadata
+
+Avoid over-normalizing workflow definitions.
+
+---
+
+# Migration Rules
+
+Use Alembic migrations.
+
+Never manually alter production schema.
+
+---
+
+# Soft Deletes
+
+Prefer soft deletes for:
+
+- workflows
+- templates
+- projects
+
+Avoid destructive deletion.
+
+---
+
+# Query Rules
+
+Avoid:
+
+- N+1 queries
+- unbounded queries
+
+Paginate large datasets.
+
+---
+
+# Data Retention
+
+Execution logs may grow rapidly.
+
+Design retention policies for:
+
+- logs
+- traces
+- telemetry
+
+Future scalability must be considered.

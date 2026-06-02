@@ -1,0 +1,180 @@
+---
+alwaysApply: true
+---
+
+# Orqly Frontend Rules
+
+## Stack
+
+Frontend uses:
+
+- Next.js App Router
+- TypeScript
+- TailwindCSS
+- shadcn/ui
+- React Flow
+- Zustand
+
+---
+
+# General Rules
+
+## TypeScript Required
+
+Never use plain JavaScript.
+
+All code must:
+
+- use strict typing
+- avoid any
+- define interfaces/types
+
+---
+
+## UI Philosophy
+
+The UI should feel:
+
+- modern
+- minimal
+- infrastructure-grade
+- developer-focused
+
+Avoid:
+
+- excessive gradients
+- childish visuals
+- cluttered interfaces
+
+Preferred inspiration:
+
+- Vercel
+- Linear
+- Retool
+- Supabase
+- Railway
+
+---
+
+# Component Rules
+
+## Reusable Components
+
+Shared UI belongs in:
+packages/ui
+
+Avoid duplicate UI logic.
+
+---
+
+## Component Structure
+
+Prefer:
+
+components/
+
+- workflow/
+- dashboard/
+- execution/
+- settings/
+- shared/
+
+---
+
+## State Management
+
+Use Zustand.
+
+Avoid:
+
+- prop drilling
+- unnecessary global state
+- Redux
+
+---
+
+## Styling Rules
+
+Use:
+
+- TailwindCSS only
+- shadcn/ui components
+
+Avoid:
+
+- inline styles
+- CSS modules
+- styled-components
+
+---
+
+## React Flow Rules
+
+The workflow editor uses React Flow.
+
+Node types must:
+
+- be modular
+- be dynamically registerable
+- support metadata
+- support validation
+
+---
+
+# UX Rules
+
+## Execution Visibility
+
+Users must always understand:
+
+- what is running
+- what failed
+- what completed
+- execution order
+
+Execution visibility is a core UX principle.
+
+---
+
+## Responsive Design
+
+The dashboard must work on:
+
+- desktop
+- tablet
+
+Mobile optimization is secondary for MVP.
+
+---
+
+## Loading States
+
+All async actions must include:
+
+- loading states
+- error states
+- empty states
+
+---
+
+## Accessibility
+
+Use semantic HTML.
+
+Interactive components must:
+
+- support keyboard navigation
+- include labels
+- support focus states
+
+---
+
+## Performance
+
+Avoid unnecessary re-renders.
+
+Use:
+
+- memoization
+- lazy loading
+- dynamic imports when needed

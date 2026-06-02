@@ -1,0 +1,209 @@
+---
+alwaysApply: true
+---
+
+# Orqly Architecture Rules
+
+## Project Overview
+
+Orqly is an operational infrastructure platform for AI workflows and autonomous agents.
+
+Core goals:
+
+- Visual workflow orchestration
+- Reliable workflow execution
+- Step-by-step observability
+- Token and cost tracking
+- Multi-tenant SaaS architecture
+- Open-source extensibility
+
+The architecture must prioritize:
+
+- maintainability
+- modularity
+- observability
+- developer experience
+- contributor friendliness
+
+---
+
+# Monorepo Structure
+
+The project uses a monorepo architecture.
+
+Structure:
+
+apps/
+
+- web → Next.js frontend
+- api → FastAPI backend
+
+packages/
+
+- ui → shared frontend components
+- shared-types → shared schemas/types
+- sdk → developer SDK
+- workflow-engine → workflow execution logic
+- nodes → node registry and definitions
+
+docs/
+
+- architecture
+- deployment
+- observability
+- sdk
+- roadmap
+
+---
+
+# Core Principles
+
+## 1. Modular Design
+
+Features must be isolated by domain.
+
+Avoid:
+
+- tightly coupled services
+- large utility files
+- global mutable state
+
+Prefer:
+
+- domain modules
+- service layers
+- reusable abstractions
+
+---
+
+## 2. Workflow-Driven Architecture
+
+Everything revolves around workflows.
+
+A workflow:
+
+- contains nodes
+- contains edges
+- executes as a DAG
+- emits execution events
+- produces execution traces
+
+---
+
+## 3. Event-Based Execution
+
+Workflow execution must be event-driven.
+
+Every node execution emits:
+
+- started
+- completed
+- failed
+- retried
+
+These events are persisted and observable.
+
+---
+
+## 4. Observability First
+
+Observability is a core product feature.
+
+Every important system action must be traceable.
+
+Track:
+
+- execution latency
+- token usage
+- retries
+- failures
+- provider calls
+- step transitions
+
+---
+
+## 5. Multi-Tenancy
+
+All business entities must support multi-tenancy.
+
+Every tenant-owned table must include:
+
+- tenant_id
+
+Tenant isolation is mandatory.
+
+---
+
+## 6. Extensibility
+
+The system must support:
+
+- custom nodes
+- custom providers
+- future SDKs
+- plugin systems
+
+Avoid hardcoded provider logic.
+
+---
+
+## 7. Provider Agnostic AI Layer
+
+Use LiteLLM abstraction whenever possible.
+
+Avoid provider-specific implementation leakage.
+
+Supported providers:
+
+- OpenAI
+- Anthropic-compatible APIs
+- Ollama
+- Groq-compatible APIs
+
+---
+
+## 8. Async-First Backend
+
+Backend architecture must prefer:
+
+- async endpoints
+- async DB access
+- async provider calls
+
+Avoid blocking operations.
+
+---
+
+## 9. Clean Separation
+
+Frontend must never contain:
+
+- business logic
+- execution logic
+- provider logic
+
+Backend handles:
+
+- execution
+- orchestration
+- persistence
+- telemetry
+
+---
+
+## 10. Avoid Premature Complexity
+
+MVP priorities:
+
+- usability
+- reliability
+- execution visibility
+
+Avoid:
+
+- Kubernetes
+- microservices
+- Temporal
+- distributed complexity
+
+Until truly needed.

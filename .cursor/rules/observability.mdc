@@ -1,0 +1,140 @@
+---
+alwaysApply: true
+---
+
+# Orqly Observability Rules
+
+## Core Principle
+
+Observability is a primary product feature.
+
+Orqly is not only a workflow builder.
+
+It is an execution visibility platform.
+
+---
+
+# Execution Tracing
+
+Every workflow execution must emit:
+
+- started
+- completed
+- failed
+- retried
+
+Every node execution must be traceable.
+
+---
+
+# Required Metrics
+
+Track:
+
+- latency
+- token usage
+- provider usage
+- retry counts
+- execution duration
+- failures
+- queue duration
+
+---
+
+# Execution Logs
+
+Every execution step should store:
+
+- input
+- output
+- status
+- timestamps
+- provider
+- model
+- token usage
+- cost estimate
+
+---
+
+# Cost Tracking
+
+AI provider calls must estimate:
+
+- input token cost
+- output token cost
+- total execution cost
+
+Costs should be aggregated:
+
+- per execution
+- per workflow
+- per tenant
+
+---
+
+# Structured Logging
+
+Use structured logs only.
+
+Avoid plain string logs.
+
+Logs must include:
+
+- tenant_id
+- workflow_id
+- execution_id
+- node_id
+
+---
+
+# Error Visibility
+
+Errors must:
+
+- include stack traces
+- include execution context
+- surface in UI
+
+Avoid hidden failures.
+
+---
+
+# OpenTelemetry
+
+The system should be compatible with:
+
+- OpenTelemetry
+
+Future integrations:
+
+- Langfuse
+- Datadog
+- Grafana
+
+---
+
+# Replayability
+
+Execution traces should support replay/debugging.
+
+Users should understand:
+
+- what happened
+- where it failed
+- why it failed
+
+---
+
+# Dashboard Philosophy
+
+Execution dashboards should feel like:
+
+- DevTools for AI workflows
+
+Prioritize:
+
+- clarity
+- debugging
+- visibility
+
+Over flashy visuals.

@@ -1,0 +1,182 @@
+---
+alwaysApply: true
+---
+
+# Orqly Backend Rules
+
+## Stack
+
+Backend uses:
+
+- FastAPI
+- PostgreSQL
+- Redis
+- Celery
+- SQLAlchemy 2.0 async
+- Pydantic v2
+
+---
+
+# Backend Philosophy
+
+Backend is responsible for:
+
+- workflow execution
+- orchestration
+- persistence
+- observability
+- telemetry
+- multi-tenancy
+
+The backend is the operational core of Orqly.
+
+---
+
+# API Rules
+
+## Async Required
+
+All endpoints must use:
+
+- async handlers
+- async DB sessions
+
+Avoid blocking calls.
+
+---
+
+## Route Organization
+
+Structure:
+
+routes/
+services/
+repositories/
+models/
+schemas/
+tasks/
+
+Keep concerns separated.
+
+---
+
+## Business Logic
+
+Business logic belongs in:
+services/
+
+Never place business logic directly in routes.
+
+---
+
+## Repository Layer
+
+Database access belongs in:
+repositories/
+
+Avoid raw queries in routes/services.
+
+---
+
+# Workflow Engine Rules
+
+Workflow execution must:
+
+- be deterministic
+- emit execution events
+- persist execution state
+- support retries
+
+Execution steps must be stored.
+
+---
+
+## Celery Rules
+
+Celery handles:
+
+- workflow execution
+- async processing
+- retries
+
+Avoid long synchronous API execution.
+
+---
+
+## Retry Logic
+
+All provider calls must support:
+
+- retries
+- timeout handling
+- graceful failure
+
+---
+
+## AI Provider Rules
+
+Use LiteLLM abstraction whenever possible.
+
+Avoid:
+
+- tightly coupling providers
+- provider-specific schemas
+
+---
+
+# Security Rules
+
+Never log:
+
+- API keys
+- secrets
+- credentials
+
+Secrets must use environment variables.
+
+---
+
+# Error Handling
+
+All errors must:
+
+- be structured
+- include execution context
+- include workflow context
+
+Avoid silent failures.
+
+---
+
+# Logging Rules
+
+Use structured logging.
+
+Every execution log should include:
+
+- execution_id
+- workflow_id
+- tenant_id
+- node_id
+
+---
+
+# Validation Rules
+
+All external input must use:
+
+- Pydantic validation
+
+Never trust frontend payloads.
+
+---
+
+# API Response Rules
+
+Responses should be:
+
+- typed
+- predictable
+- versionable
+
+Avoid inconsistent schemas.
