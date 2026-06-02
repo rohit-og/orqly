@@ -1,27 +1,67 @@
-# Node / pnpm
+# Dependencies
 node_modules/
 .pnpm-store/
-pnpm-lock.yaml
 
-# Turbo / Next
+# Build / cache
 .turbo/
+dist/
+build/
+*.tsbuildinfo
+
+# Next.js
 .next/
 out/
-dist/
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
 .venv/
+venv/
+env/
+.env/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+*.egg-info/
+.eggs/
 
-# Environment
+# Windows Python install manager (apps/api)
+apps/api/Python/
+
+# Environment & secrets
 .env
 .env.*
 !.env.example
 
-# OS / Editor
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Hosting / deploy
+.vercel/
+
+# OS
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Editors (local only)
 .idea/
-.vscode/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# Misc
+*.swp
+*.swo
+*~

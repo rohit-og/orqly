@@ -1,11 +1,72 @@
+@import "reactflow/dist/style.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
   @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+/* Global thin scrollbar (minimal, dark) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.4);
+}
+
+/* Keep React Flow UI dark and minimal */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-node-border-default: #1f2937;
+  --xy-node-bg-default: #0b1220;
+  --xy-node-color-default: #e2e8f0;
+  --xy-handle-border-color-default: #334155;
+  --xy-edge-stroke-default: #334155;
+  --xy-controls-button-bg-color-default: #0f172a;
+  --xy-controls-button-bg-color-hover-default: #111c33;
+  --xy-controls-button-color-default: #cbd5e1;
+  --xy-minimap-mask-color-default: rgba(2, 6, 23, 0.6);
+}
+
+/* Defensive overrides for node wrapper backgrounds */
+.react-flow__node,
+.reactflow__node {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.react-flow__node.selected,
+.reactflow__node.selected,
+.react-flow__node:focus,
+.reactflow__node:focus {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
