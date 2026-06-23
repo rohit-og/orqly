@@ -6,6 +6,8 @@
     "dev": "node scripts/dev.mjs",
     "build": "python -m compileall app",
     "lint": "python -m ruff check app",
-    "format": "python -m black app"
+    "format": "python -m black app",
+    "test": "python -m pytest tests -q",
+    "migrate": "alembic upgrade head"
   }
 }

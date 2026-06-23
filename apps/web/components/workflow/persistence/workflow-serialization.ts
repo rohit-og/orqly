@@ -1,27 +1,24 @@
 "use client";
 
-import { z } from "zod";
 import type { Edge, Node } from "reactflow";
+import { z } from "zod";
 
 import type { OrqlyNodeData } from "@/components/workflow/registry/node-interfaces";
+import {
+  WORKFLOW_SCHEMA_VERSION,
+  type WorkflowGraph,
+  type WorkflowMetadata
+} from "@orqly/shared-types";
 
-export const WORKFLOW_SCHEMA_VERSION = 1;
+export {
+  WORKFLOW_SCHEMA_VERSION,
+  type WorkflowGraph,
+  type WorkflowMetadata
+} from "@orqly/shared-types";
+
 export const WORKFLOW_LOCAL_STORAGE_KEY = "orqly.workflow.v1";
 
-export type WorkflowMetadata = {
-  id: string;
-  name: string;
-  description: string;
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type PersistedWorkflow = {
-  schemaVersion: typeof WORKFLOW_SCHEMA_VERSION;
-  metadata: WorkflowMetadata;
-  nodes: Node<OrqlyNodeData>[];
-  edges: Edge[];
-};
+export type PersistedWorkflow = WorkflowGraph;
 
 const positionSchema = z.object({
   x: z.number(),
@@ -62,7 +59,7 @@ const persistedWorkflowSchema = z.object({
 export function createDefaultMetadata(): WorkflowMetadata {
   const now = new Date().toISOString();
   return {
-    id: `workflow-${crypto.randomUUID()}`,
+    id: crypto.randomUUID(),
     name: "Untitled Workflow",
     description: "",
     createdAt: now,
@@ -118,4 +115,3 @@ export function exportWorkflowAsJson(workflow: PersistedWorkflow): void {
 
   URL.revokeObjectURL(href);
 }
-

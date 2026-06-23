@@ -6,8 +6,8 @@
 - [x] Next.js frontend foundation
 - [x] React Flow integration
 - [x] FastAPI backend setup
-- [ ] Workflow persistence
-- [ ] Node registry system
+- [x] Workflow persistence
+- [x] Node registry system
 
 ---
 

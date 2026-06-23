@@ -19,6 +19,12 @@ importers:
 
   apps/web:
     dependencies:
+      '@orqly/nodes':
+        specifier: workspace:*
+        version: link:../../packages/nodes
+      '@orqly/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
       '@radix-ui/react-label':
         specifier: ^2.1.10
         version: 2.1.10(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -103,6 +109,10 @@ importers:
         version: 5.9.3
 
   packages/nodes:
+    dependencies:
+      '@orqly/shared-types':
+        specifier: workspace:*
+        version: link:../shared-types
     devDependencies:
       prettier:
         specifier: ^3.3.3

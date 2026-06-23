@@ -9,16 +9,16 @@ import ReactFlow, {
   type ReactFlowInstance
 } from "reactflow";
 
-import { getReactFlowNodeTypes } from "@/components/workflow/registry/node-registry";
+import "@/components/workflow/registry/registry-bootstrap";
+import { useNodeTypes } from "@/components/workflow/registry/use-node-registry";
 import { useWorkflowStore } from "@/components/workflow/store/workflow-store";
 import { minimapNodeColor } from "@/lib/node-accent";
 import { cn } from "@/lib/utils";
 
-const STABLE_NODE_TYPES = getReactFlowNodeTypes();
-
 export function WorkflowCanvas() {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const reactFlowRef = useRef<ReactFlowInstance | null>(null);
+  const nodeTypes = useNodeTypes();
 
   const nodes = useWorkflowStore((s) => s.nodes);
   const edges = useWorkflowStore((s) => s.edges);
@@ -62,7 +62,7 @@ export function WorkflowCanvas() {
       <ReactFlow
         nodes={nodes}
         edges={edges}
-        nodeTypes={STABLE_NODE_TYPES}
+        nodeTypes={nodeTypes}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}

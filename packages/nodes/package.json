@@ -11,6 +11,9 @@
     "lint": "echo \"No lint step yet\"",
     "format": "prettier --check src"
   },
+  "dependencies": {
+    "@orqly/shared-types": "workspace:*"
+  },
   "devDependencies": {
     "prettier": "^3.3.3"
   }

@@ -26,6 +26,8 @@ class Settings(BaseSettings):
 
     redis_url: str = Field(default="redis://localhost:6379/0")
 
+    web_base_url: str = Field(default="http://localhost:3000")
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

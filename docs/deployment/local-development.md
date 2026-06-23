@@ -77,6 +77,20 @@ pnpm dev:api
 
 ---
 
+## Database Migrations
+
+With PostgreSQL running:
+
+```bash
+cd apps/api
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/alembic upgrade head
+```
+
+This creates the `workflows` and `workflow_versions` tables used by workflow persistence.
+
+---
+
 ## Environment Variables
 
 Copy:
@@ -87,9 +101,11 @@ cp .env.example .env
 
 Configure:
 
-- DATABASE_URL
-- REDIS_URL
-- OPENAI_API_KEY
+- `DATABASE_URL`
+- `REDIS_URL`
+- `NEXT_PUBLIC_API_BASE_URL`
+- `NEXT_PUBLIC_TENANT_ID`
+- `OPENAI_API_KEY`
 
 ---
 

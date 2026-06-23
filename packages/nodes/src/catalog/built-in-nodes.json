@@ -1,0 +1,158 @@
+[
+  {
+    "id": "orqly.node.input",
+    "type": "input",
+    "label": "Input",
+    "description": "Inject an initial value into the workflow.",
+    "icon": "input",
+    "sidebarGroup": "Inputs",
+    "accent": "io",
+    "executionMetadata": {
+      "inputs": [],
+      "outputs": [{ "name": "value", "type": "string" }]
+    },
+    "defaultConfig": { "value": "" },
+    "configJsonSchema": {
+      "type": "object",
+      "properties": {
+        "value": { "type": "string", "default": "" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "orqly.node.prompt",
+    "type": "prompt",
+    "label": "Prompt",
+    "description": "Render and prepare a prompt for the model.",
+    "icon": "prompt",
+    "sidebarGroup": "AI",
+    "accent": "ai",
+    "executionMetadata": {
+      "inputs": [{ "name": "input", "type": "string" }],
+      "outputs": [{ "name": "prompt", "type": "string" }]
+    },
+    "defaultConfig": { "prompt": "" },
+    "configJsonSchema": {
+      "type": "object",
+      "properties": {
+        "prompt": { "type": "string", "default": "" }
+      },
+      "additionalProperties": false
+    },
+    "ui": {
+      "fields": {
+        "prompt": { "widget": "textarea", "label": "Prompt" }
+      }
+    }
+  },
+  {
+    "id": "orqly.node.llm",
+    "type": "llm",
+    "label": "LLM",
+    "description": "Execute a model call using the configured model provider.",
+    "icon": "llm",
+    "sidebarGroup": "AI",
+    "accent": "ai",
+    "executionMetadata": {
+      "inputs": [{ "name": "prompt", "type": "string" }],
+      "outputs": [{ "name": "result", "type": "string" }]
+    },
+    "defaultConfig": { "model": "gpt-4o-mini", "temperature": 0.2, "maxTokens": 256 },
+    "configJsonSchema": {
+      "type": "object",
+      "properties": {
+        "model": { "type": "string", "default": "gpt-4o-mini" },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 2, "default": 0.2 },
+        "maxTokens": { "type": "integer", "minimum": 1, "maximum": 8192, "default": 256 }
+      },
+      "additionalProperties": false
+    },
+    "ui": {
+      "fields": {
+        "model": {
+          "widget": "select",
+          "label": "Model",
+          "options": ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4.1", "claude-3.7-sonnet"]
+        },
+        "temperature": { "widget": "input", "label": "Temperature" },
+        "maxTokens": { "widget": "input", "label": "Max tokens" }
+      }
+    }
+  },
+  {
+    "id": "orqly.node.condition",
+    "type": "condition",
+    "label": "Condition",
+    "description": "Evaluate predicates to branch execution.",
+    "icon": "condition",
+    "sidebarGroup": "Logic",
+    "accent": "logic",
+    "executionMetadata": {
+      "inputs": [{ "name": "input", "type": "string" }],
+      "outputs": [
+        { "name": "true", "type": "boolean" },
+        { "name": "false", "type": "boolean" }
+      ]
+    },
+    "defaultConfig": { "expression": "{{input}} === true" },
+    "configJsonSchema": {
+      "type": "object",
+      "properties": {
+        "expression": { "type": "string", "default": "{{input}} === true" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "orqly.node.http",
+    "type": "http",
+    "label": "HTTP",
+    "description": "Perform an HTTP request and return the response.",
+    "icon": "http",
+    "sidebarGroup": "Integrations",
+    "accent": "integration",
+    "executionMetadata": {
+      "inputs": [],
+      "outputs": [{ "name": "response", "type": "json" }]
+    },
+    "defaultConfig": { "url": "https://example.com", "method": "GET", "timeoutMs": 30000 },
+    "configJsonSchema": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "default": "https://example.com" },
+        "method": { "type": "string", "enum": ["GET", "POST"], "default": "GET" },
+        "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 600000, "default": 30000 }
+      },
+      "additionalProperties": false
+    },
+    "ui": {
+      "fields": {
+        "url": { "widget": "input", "label": "URL" },
+        "method": { "widget": "select", "label": "Method", "options": ["GET", "POST"] },
+        "timeoutMs": { "widget": "input", "label": "Timeout (ms)" }
+      }
+    }
+  },
+  {
+    "id": "orqly.node.output",
+    "type": "output",
+    "label": "Output",
+    "description": "Persist or display workflow results.",
+    "icon": "output",
+    "sidebarGroup": "Outputs",
+    "accent": "io",
+    "executionMetadata": {
+      "inputs": [{ "name": "result", "type": "unknown" }],
+      "outputs": []
+    },
+    "defaultConfig": { "outputKey": "result" },
+    "configJsonSchema": {
+      "type": "object",
+      "properties": {
+        "outputKey": { "type": "string", "default": "result" }
+      },
+      "additionalProperties": false
+    }
+  }
+]

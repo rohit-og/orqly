@@ -1,19 +1,8 @@
 import type { NodeTypes } from "reactflow";
 
-import type {
-  NodeDefinition
-} from "./node-interfaces";
+import type { NodeDefinition } from "./node-interfaces";
 
 import type { ComponentType } from "react";
-import { InputNodeDefinition } from "@/components/workflow/nodes/input-node";
-import { PromptNodeDefinition } from "@/components/workflow/nodes/prompt-node";
-import { LLMNodeDefinition } from "@/components/workflow/nodes/llm-node";
-import { ConditionNodeDefinition } from "@/components/workflow/nodes/condition-node";
-import { HTTPNodeDefinition } from "@/components/workflow/nodes/http-node";
-import { OutputNodeDefinition } from "@/components/workflow/nodes/output-node";
-
-// Note: this registry is client-safe (no browser APIs). It supports dynamic
-// registration by contributors, and React Flow nodeTypes are derived from it.
 
 export type AnyNodeDefinition = NodeDefinition<unknown>;
 
@@ -41,7 +30,14 @@ export function getNodeRegistryVersion() {
   return version;
 }
 
+export function hasNodeDefinition(type: string): boolean {
+  return definitions.has(type);
+}
+
 export function registerNodeDefinition<TConfig>(definition: NodeDefinition<TConfig>) {
+  if (definitions.has(definition.type)) {
+    throw new Error(`Node type '${definition.type}' is already registered.`);
+  }
   definitions.set(definition.type, definition as AnyNodeDefinition);
   emit();
 }
@@ -73,12 +69,3 @@ export function getReactFlowNodeTypes(): NodeTypes {
   }
   return cachedNodeTypes;
 }
-
-// Register built-in nodes (contributors can register additional nodes later).
-registerNodeDefinition(InputNodeDefinition);
-registerNodeDefinition(PromptNodeDefinition);
-registerNodeDefinition(LLMNodeDefinition);
-registerNodeDefinition(ConditionNodeDefinition);
-registerNodeDefinition(HTTPNodeDefinition);
-registerNodeDefinition(OutputNodeDefinition);
-

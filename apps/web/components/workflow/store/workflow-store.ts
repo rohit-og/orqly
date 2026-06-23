@@ -10,8 +10,6 @@ import {
   type NodeChange
 } from "reactflow";
 
-import type { OrqlyNodeData } from "@/components/workflow/registry/node-interfaces";
-import { getNodeDefinition } from "@/components/workflow/registry/node-registry";
 import {
   createDefaultMetadata,
   deserializeWorkflow,
@@ -19,15 +17,24 @@ import {
   type PersistedWorkflow,
   type WorkflowMetadata
 } from "@/components/workflow/persistence/workflow-serialization";
+import type { OrqlyNodeData } from "@/components/workflow/registry/node-interfaces";
+import "@/components/workflow/registry/registry-bootstrap";
+import { getNodeDefinition } from "@/components/workflow/registry/node-registry";
+import { validateWorkflowGraph } from "@/components/workflow/validation/validate-workflow-graph";
 
 export type OrqlyNode = Node<OrqlyNodeData>;
 export type OrqlyEdge = Edge;
+
+export type PersistenceMode = "local" | "remote";
 
 type WorkflowState = {
   metadata: WorkflowMetadata;
   nodes: OrqlyNode[];
   edges: OrqlyEdge[];
   selectedNodeId: string | null;
+  persistenceMode: PersistenceMode;
+  isDirty: boolean;
+  isRemote: boolean;
   onNodesChange: (changes: NodeChange[]) => void;
   onEdgesChange: (changes: EdgeChange[]) => void;
   onConnect: (connection: Connection) => void;
@@ -35,14 +42,17 @@ type WorkflowState = {
   selectNode: (nodeId: string | null) => void;
   updateSelectedNodeConfig: (partialConfig: Record<string, unknown>) => void;
   updateMetadata: (partial: Partial<Pick<WorkflowMetadata, "name" | "description">>) => void;
-  hydrateFromPersisted: (workflow: PersistedWorkflow) => void;
+  hydrateFromPersisted: (workflow: PersistedWorkflow, options?: { remote?: boolean }) => void;
   toPersisted: () => PersistedWorkflow;
+  markClean: () => void;
+  setPersistenceMode: (mode: PersistenceMode) => void;
+  resetToNewWorkflow: () => void;
+  validateCurrentGraph: () => ReturnType<typeof validateWorkflowGraph>;
 };
 
 function createNode(nodeType: string, id: string, position: { x: number; y: number }): OrqlyNode {
   const definition = getNodeDefinition(nodeType);
 
-  // Store config as `unknown`; nodes parse+validate with their own `configSchema`.
   return {
     id,
     type: nodeType,
@@ -51,42 +61,46 @@ function createNode(nodeType: string, id: string, position: { x: number; y: numb
   };
 }
 
-const initialNodes: OrqlyNode[] = [
-  createNode("input", "node-1", { x: 120, y: 140 }),
-  createNode("prompt", "node-2", { x: 420, y: 140 }),
-  createNode("llm", "node-3", { x: 720, y: 140 }),
-  createNode("condition", "node-4", { x: 1020, y: 140 }),
-  createNode("http", "node-5", { x: 1320, y: 140 }),
-  createNode("output", "node-6", { x: 1560, y: 140 })
-];
+function markDirty<T extends { isDirty: boolean; metadata: WorkflowMetadata }>(
+  state: T
+): T & { isDirty: boolean; metadata: WorkflowMetadata } {
+  return {
+    ...state,
+    isDirty: true,
+    metadata: { ...state.metadata, updatedAt: new Date().toISOString() }
+  };
+}
 
 export const useWorkflowStore = create<WorkflowState>((set, get) => ({
   metadata: createDefaultMetadata(),
-  nodes: initialNodes,
+  nodes: [],
   edges: [],
   selectedNodeId: null,
+  persistenceMode: "local",
+  isDirty: false,
+  isRemote: false,
   onNodesChange: (changes) =>
     set((state) => ({
-      nodes: applyNodeChanges(changes, state.nodes),
-      metadata: { ...state.metadata, updatedAt: new Date().toISOString() }
+      ...markDirty(state),
+      nodes: applyNodeChanges(changes, state.nodes)
     })),
   onEdgesChange: (changes) =>
     set((state) => ({
-      edges: applyEdgeChanges(changes, state.edges),
-      metadata: { ...state.metadata, updatedAt: new Date().toISOString() }
+      ...markDirty(state),
+      edges: applyEdgeChanges(changes, state.edges)
     })),
   onConnect: (connection) =>
     set((state) => ({
-      edges: addEdge({ ...connection }, state.edges),
-      metadata: { ...state.metadata, updatedAt: new Date().toISOString() }
+      ...markDirty(state),
+      edges: addEdge({ ...connection }, state.edges)
     })),
   addNodeFromType: (nodeType, position) => {
     set((state) => {
-      const nextId = `node-${state.nodes.length + 1}`;
+      const nextId = `node-${crypto.randomUUID().slice(0, 8)}`;
       const newNode = createNode(nodeType, nextId, position);
       return {
-        nodes: [...state.nodes, newNode],
-        metadata: { ...state.metadata, updatedAt: new Date().toISOString() }
+        ...markDirty(state),
+        nodes: [...state.nodes, newNode]
       };
     });
   },
@@ -114,27 +128,36 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
       });
 
       return {
-        ...state,
-        nodes: nextNodes,
-        metadata: { ...state.metadata, updatedAt: new Date().toISOString() }
+        ...markDirty(state),
+        nodes: nextNodes
       };
     });
   },
   updateMetadata: (partial) =>
     set((state) => ({
+      ...markDirty(state),
       metadata: {
         ...state.metadata,
-        ...partial,
-        updatedAt: new Date().toISOString()
+        ...partial
       }
     })),
-  hydrateFromPersisted: (workflow) => {
+  hydrateFromPersisted: (workflow, options) => {
     const parsed = deserializeWorkflow(workflow);
+    const validation = validateWorkflowGraph(parsed);
+    if (!validation.valid) {
+      throw new Error(
+        validation.errors.map((e) => `${e.nodeId ?? "graph"}: ${e.message}`).join("; ")
+      );
+    }
+
     set({
       metadata: parsed.metadata,
       nodes: parsed.nodes,
       edges: parsed.edges,
-      selectedNodeId: null
+      selectedNodeId: null,
+      isDirty: false,
+      isRemote: options?.remote ?? false,
+      persistenceMode: options?.remote ? "remote" : get().persistenceMode
     });
   },
   toPersisted: () => {
@@ -144,6 +167,18 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
       nodes: state.nodes,
       edges: state.edges
     });
-  }
+  },
+  markClean: () => set({ isDirty: false }),
+  setPersistenceMode: (mode) => set({ persistenceMode: mode }),
+  resetToNewWorkflow: () =>
+    set({
+      metadata: createDefaultMetadata(),
+      nodes: [],
+      edges: [],
+      selectedNodeId: null,
+      isDirty: false,
+      isRemote: false,
+      persistenceMode: "local"
+    }),
+  validateCurrentGraph: () => validateWorkflowGraph(get().toPersisted())
 }));
-
