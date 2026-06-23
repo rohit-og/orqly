@@ -15,7 +15,16 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-sync_url = settings.database_url.replace("+asyncpg", "")
+def _migration_database_url(database_url: str) -> str:
+    """Alembic runs synchronously; use psycopg (v3), not asyncpg or psycopg2."""
+    if "+asyncpg" in database_url:
+        return database_url.replace("+asyncpg", "+psycopg")
+    if database_url.startswith("postgresql://"):
+        return database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+    return database_url
+
+
+sync_url = _migration_database_url(settings.database_url)
 
 
 def run_migrations_offline() -> None:
