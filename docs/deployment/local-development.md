@@ -15,12 +15,22 @@
 pnpm install
 ```
 
+The API dev script automatically creates `apps/api/.venv` and installs Python dependencies on first run.
+
+To install API dependencies manually:
+
+```bash
+cd apps/api
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+```
+
 ---
 
 ## Start Infrastructure
 
 ```bash
-docker compose up
+docker compose -f docker/docker-compose.yml up
 ```
 
 This starts:
@@ -30,11 +40,31 @@ This starts:
 
 ---
 
+## Start All Apps
+
+From the repo root:
+
+```bash
+pnpm dev
+```
+
+This starts the web app and API. If one port is already in use, Turbo continues starting the other app and prints a clear error for the blocked service.
+
+Or run apps individually:
+
+```bash
+pnpm dev:web   # http://localhost:3000
+pnpm dev:api   # http://localhost:8000
+```
+
+If you already have one app running in another terminal, start only the missing one with `pnpm dev:web` or `pnpm dev:api`.
+
+---
+
 ## Start Frontend
 
 ```bash
-cd apps/web
-pnpm dev
+pnpm dev:web
 ```
 
 ---
@@ -42,8 +72,7 @@ pnpm dev
 ## Start Backend
 
 ```bash
-cd apps/api
-uvicorn main:app --reload
+pnpm dev:api
 ```
 
 ---

@@ -13,6 +13,10 @@ export type OrqlyNodeData = {
 
 export type NodeSidebarGroup = "Inputs" | "AI" | "Logic" | "Integrations" | "Outputs";
 
+export type NodeAccent = "ai" | "logic" | "integration" | "io";
+
+export type NodeExecutionStatus = "idle" | "running" | "success" | "failed";
+
 export type NodeIconName = string;
 
 export type NodeExecutionMetadata = {
@@ -38,6 +42,7 @@ export interface NodeDefinition<TConfig> {
   icon: NodeIconName;
   description?: string;
   sidebarGroup: NodeSidebarGroup;
+  accent: NodeAccent;
   executionMetadata: NodeExecutionMetadata;
 
   ui?: {

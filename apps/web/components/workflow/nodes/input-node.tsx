@@ -11,15 +11,15 @@ const InputConfigSchema = z.object({
 
 export type InputConfig = z.infer<typeof InputConfigSchema>;
 
-export function InputNodeComponent({ data }: NodeProps<OrqlyNodeData>) {
+export function InputNodeComponent({ data, selected }: NodeProps<OrqlyNodeData>) {
   const config = InputConfigSchema.parse(data.config);
   const Icon = nodeIconMap.input;
 
   return (
-    <BaseNode title="Input" subtitle="core" icon={Icon}>
+    <BaseNode title="Input" subtitle="core" icon={Icon} accent="io" selected={selected}>
       <div className="space-y-1">
-        <p className="text-slate-400">value</p>
-        <p className="break-words text-slate-200">{config.value || "—"}</p>
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">value</p>
+        <p className="truncate text-foreground">{config.value || "—"}</p>
       </div>
     </BaseNode>
   );
@@ -31,6 +31,7 @@ export const InputNodeDefinition: NodeDefinition<InputConfig> = {
   label: "Input",
   icon: "input",
   sidebarGroup: "Inputs",
+  accent: "io",
   description: "Inject an initial value into the workflow.",
   executionMetadata: {
     inputs: [],
@@ -40,4 +41,3 @@ export const InputNodeDefinition: NodeDefinition<InputConfig> = {
   defaultConfig: { value: "" },
   component: InputNodeComponent
 };
-

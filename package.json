@@ -4,7 +4,9 @@
   "private": true,
   "packageManager": "pnpm@9.12.3",
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --filter=@orqly/web --filter=@orqly/api --continue",
+    "dev:web": "turbo run dev --filter=@orqly/web",
+    "dev:api": "turbo run dev --filter=@orqly/api",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "format": "turbo run format"

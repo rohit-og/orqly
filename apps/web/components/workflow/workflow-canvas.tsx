@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
+import { ArrowLeft } from "lucide-react";
 import ReactFlow, {
   Background,
   Controls,
@@ -10,6 +11,8 @@ import ReactFlow, {
 
 import { getReactFlowNodeTypes } from "@/components/workflow/registry/node-registry";
 import { useWorkflowStore } from "@/components/workflow/store/workflow-store";
+import { minimapNodeColor } from "@/lib/node-accent";
+import { cn } from "@/lib/utils";
 
 const STABLE_NODE_TYPES = getReactFlowNodeTypes();
 
@@ -52,8 +55,10 @@ export function WorkflowCanvas() {
     [addNodeFromType]
   );
 
+  const isEmpty = nodes.length === 0;
+
   return (
-    <section className="relative h-full w-full bg-slate-950" ref={wrapperRef}>
+    <section className="relative h-full w-full bg-background" ref={wrapperRef}>
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -70,18 +75,41 @@ export function WorkflowCanvas() {
           selectNode(selectedNodes[0]?.id ?? null)
         }
         fitView
-        className="bg-slate-950"
+        className="bg-background"
       >
-        <Background gap={24} color="rgba(148,163,184,0.16)" />
+        <Background gap={24} color="rgba(148,163,184,0.08)" />
         <MiniMap
           pannable
           zoomable
-          className="!bg-slate-950 !border !border-slate-800 !rounded-lg"
-          nodeColor={() => "#0b1220"}
-          maskColor="rgba(2,6,23,0.65)"
+          className="!rounded-lg !border !border-border !bg-surface !shadow-panel"
+          nodeColor={() => minimapNodeColor.io}
+          maskColor="hsl(var(--background) / 0.65)"
         />
-        <Controls className="!bg-slate-950 !border !border-slate-800 !rounded-lg" />
+        <Controls
+          className={cn(
+            "!rounded-lg !border !border-border !bg-surface !shadow-panel",
+            "[&>button]:!border-border [&>button]:!bg-surface [&>button]:!text-foreground",
+            "[&>button:hover]:!bg-muted"
+          )}
+        />
       </ReactFlow>
+
+      {isEmpty ? (
+        <div
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          aria-hidden
+        >
+          <div className="flex max-w-xs flex-col items-center rounded-xl border border-dashed border-border bg-surface/80 px-6 py-8 text-center backdrop-blur-sm">
+            <ArrowLeft className="mb-3 h-5 w-5 text-muted-foreground" />
+            <p className="font-display text-sm font-medium text-foreground">
+              Drag a node from the library
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Start building your workflow by dragging nodes onto the canvas.
+            </p>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

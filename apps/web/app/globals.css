@@ -4,18 +4,64 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
+@layer base {
+  :root {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 96%;
+    --surface: 220 26% 11%;
+    --card: 220 26% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 220 26% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 210 40% 96%;
+    --primary-foreground: 222 47% 7%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 187 85% 53%;
+    --radius: 0.5rem;
+
+    --brand: 187 85% 53%;
+    --run: 142 71% 45%;
+    --accent-ai: 258 90% 66%;
+    --accent-logic: 38 92% 50%;
+    --accent-integration: 217 91% 60%;
+    --accent-io: 160 84% 39%;
+
+    --node-ai: 258 90% 66%;
+    --node-logic: 38 92% 50%;
+    --node-integration: 217 91% 60%;
+    --node-io: 160 84% 39%;
+
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
 }
 
-body {
-  @apply bg-slate-950 text-slate-100 antialiased;
+@layer utilities {
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
 }
 
-/* Global thin scrollbar (minimal, dark) */
+/* Global thin scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -28,31 +74,30 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.28);
+  background-color: hsl(var(--muted-foreground) / 0.28);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(148, 163, 184, 0.4);
+  background-color: hsl(var(--muted-foreground) / 0.4);
 }
 
-/* Keep React Flow UI dark and minimal */
+/* React Flow dark theme */
 .react-flow {
   --xy-background-color: transparent;
-  --xy-node-border-default: #1f2937;
-  --xy-node-bg-default: #0b1220;
-  --xy-node-color-default: #e2e8f0;
-  --xy-handle-border-color-default: #334155;
-  --xy-edge-stroke-default: #334155;
-  --xy-controls-button-bg-color-default: #0f172a;
-  --xy-controls-button-bg-color-hover-default: #111c33;
-  --xy-controls-button-color-default: #cbd5e1;
-  --xy-minimap-mask-color-default: rgba(2, 6, 23, 0.6);
+  --xy-node-border-default: hsl(var(--border));
+  --xy-node-bg-default: hsl(var(--surface));
+  --xy-node-color-default: hsl(var(--foreground));
+  --xy-handle-border-color-default: hsl(var(--border));
+  --xy-edge-stroke-default: hsl(var(--border));
+  --xy-controls-button-bg-color-default: hsl(var(--surface));
+  --xy-controls-button-bg-color-hover-default: hsl(var(--muted));
+  --xy-controls-button-color-default: hsl(var(--foreground));
+  --xy-minimap-mask-color-default: hsl(var(--background) / 0.65);
 }
 
-/* Defensive overrides for node wrapper backgrounds */
 .react-flow__node,
 .reactflow__node {
   background: transparent !important;
@@ -69,4 +114,16 @@ body {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: hsl(var(--brand)) !important;
+  stroke-width: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-ring,
+  .animate-status-pulse {
+    animation: none !important;
+  }
 }

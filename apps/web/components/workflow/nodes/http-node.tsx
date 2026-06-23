@@ -15,23 +15,29 @@ const HTTPConfigSchema = z.object({
 
 export type HTTPConfig = z.infer<typeof HTTPConfigSchema>;
 
-export function HTTPNodeComponent({ data }: NodeProps<OrqlyNodeData>) {
+export function HTTPNodeComponent({ data, selected }: NodeProps<OrqlyNodeData>) {
   const config = HTTPConfigSchema.parse(data.config);
   const Icon = nodeIconMap.http;
 
   return (
-    <BaseNode title="HTTP" subtitle="io" icon={Icon}>
+    <BaseNode
+      title="HTTP"
+      subtitle="integration"
+      icon={Icon}
+      accent="integration"
+      selected={selected}
+    >
       <div className="space-y-1">
-        <p className="text-[11px] text-slate-400">url</p>
-        <p className="break-words text-slate-200">{config.url}</p>
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">url</p>
+        <p className="truncate font-mono text-foreground">{config.url}</p>
         <div className="grid grid-cols-2 gap-2 pt-2">
           <div>
-            <p className="text-[11px] text-slate-400">method</p>
-            <p className="text-slate-200">{config.method}</p>
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">method</p>
+            <p className="text-foreground">{config.method}</p>
           </div>
           <div>
-            <p className="text-[11px] text-slate-400">timeout</p>
-            <p className="text-slate-200">{config.timeoutMs}ms</p>
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">timeout</p>
+            <p className="text-foreground">{config.timeoutMs}ms</p>
           </div>
         </div>
       </div>
@@ -45,6 +51,7 @@ export const HTTPNodeDefinition: NodeDefinition<HTTPConfig> = {
   label: "HTTP",
   icon: "http",
   sidebarGroup: "Integrations",
+  accent: "integration",
   description: "Perform an HTTP request and return the response.",
   ui: {
     fields: {
@@ -61,4 +68,3 @@ export const HTTPNodeDefinition: NodeDefinition<HTTPConfig> = {
   defaultConfig: { url: "https://example.com", method: "GET", timeoutMs: 30000 },
   component: HTTPNodeComponent
 };
-

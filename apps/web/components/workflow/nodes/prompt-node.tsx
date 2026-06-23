@@ -11,15 +11,15 @@ const PromptConfigSchema = z.object({
 
 export type PromptConfig = z.infer<typeof PromptConfigSchema>;
 
-export function PromptNodeComponent({ data }: NodeProps<OrqlyNodeData>) {
+export function PromptNodeComponent({ data, selected }: NodeProps<OrqlyNodeData>) {
   const config = PromptConfigSchema.parse(data.config);
   const Icon = nodeIconMap.prompt;
 
   return (
-    <BaseNode title="Prompt" subtitle="ai" icon={Icon}>
+    <BaseNode title="Prompt" subtitle="ai" icon={Icon} accent="ai" selected={selected}>
       <div className="space-y-1">
-        <p className="text-slate-400">prompt</p>
-        <p className="break-words text-slate-200">{config.prompt || "—"}</p>
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">prompt</p>
+        <p className="line-clamp-2 text-foreground">{config.prompt || "—"}</p>
       </div>
     </BaseNode>
   );
@@ -31,6 +31,7 @@ export const PromptNodeDefinition: NodeDefinition<PromptConfig> = {
   label: "Prompt",
   icon: "prompt",
   sidebarGroup: "AI",
+  accent: "ai",
   description: "Render and prepare a prompt for the model.",
   ui: {
     fields: {
@@ -45,4 +46,3 @@ export const PromptNodeDefinition: NodeDefinition<PromptConfig> = {
   defaultConfig: { prompt: "" },
   component: PromptNodeComponent
 };
-

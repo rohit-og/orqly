@@ -11,15 +11,15 @@ const ConditionConfigSchema = z.object({
 
 export type ConditionConfig = z.infer<typeof ConditionConfigSchema>;
 
-export function ConditionNodeComponent({ data }: NodeProps<OrqlyNodeData>) {
+export function ConditionNodeComponent({ data, selected }: NodeProps<OrqlyNodeData>) {
   const config = ConditionConfigSchema.parse(data.config);
   const Icon = nodeIconMap.condition;
 
   return (
-    <BaseNode title="Condition" subtitle="logic" icon={Icon}>
+    <BaseNode title="Condition" subtitle="logic" icon={Icon} accent="logic" selected={selected}>
       <div className="space-y-1">
-        <p className="text-slate-400">expression</p>
-        <p className="break-words text-slate-200">{config.expression || "—"}</p>
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">expression</p>
+        <p className="line-clamp-2 font-mono text-foreground">{config.expression || "—"}</p>
       </div>
     </BaseNode>
   );
@@ -31,6 +31,7 @@ export const ConditionNodeDefinition: NodeDefinition<ConditionConfig> = {
   label: "Condition",
   icon: "condition",
   sidebarGroup: "Logic",
+  accent: "logic",
   description: "Evaluate predicates to branch execution.",
   executionMetadata: {
     inputs: [{ name: "input", type: "string" }],
@@ -43,4 +44,3 @@ export const ConditionNodeDefinition: NodeDefinition<ConditionConfig> = {
   defaultConfig: { expression: "{{input}} === true" },
   component: ConditionNodeComponent
 };
-

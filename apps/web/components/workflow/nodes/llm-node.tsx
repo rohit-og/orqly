@@ -13,24 +13,24 @@ const LLMConfigSchema = z.object({
 
 export type LLMConfig = z.infer<typeof LLMConfigSchema>;
 
-export function LLMNodeComponent({ data }: NodeProps<OrqlyNodeData>) {
+export function LLMNodeComponent({ data, selected }: NodeProps<OrqlyNodeData>) {
   const config = LLMConfigSchema.parse(data.config);
   const Icon = nodeIconMap.llm;
 
   return (
-    <BaseNode title="LLM" subtitle="ai" icon={Icon}>
+    <BaseNode title="LLM" subtitle="ai" icon={Icon} accent="ai" selected={selected}>
       <div className="space-y-1">
-        <p className="text-slate-400">model</p>
-        <p className="break-words text-slate-200">{config.model || "—"}</p>
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">model</p>
+        <p className="truncate text-foreground">{config.model || "—"}</p>
 
         <div className="grid grid-cols-2 gap-2 pt-2">
           <div>
-            <p className="text-[11px] text-slate-400">temp</p>
-            <p className="text-slate-200">{config.temperature}</p>
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">temp</p>
+            <p className="text-foreground">{config.temperature}</p>
           </div>
           <div>
-            <p className="text-[11px] text-slate-400">maxTokens</p>
-            <p className="text-slate-200">{config.maxTokens}</p>
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">max tokens</p>
+            <p className="text-foreground">{config.maxTokens}</p>
           </div>
         </div>
       </div>
@@ -44,6 +44,7 @@ export const LLMNodeDefinition: NodeDefinition<LLMConfig> = {
   label: "LLM",
   icon: "llm",
   sidebarGroup: "AI",
+  accent: "ai",
   description: "Execute a model call using the configured model provider.",
   ui: {
     fields: {
@@ -64,4 +65,3 @@ export const LLMNodeDefinition: NodeDefinition<LLMConfig> = {
   defaultConfig: { model: "gpt-4o-mini", temperature: 0.2, maxTokens: 256 },
   component: LLMNodeComponent
 };
-

@@ -11,15 +11,15 @@ const OutputConfigSchema = z.object({
 
 export type OutputConfig = z.infer<typeof OutputConfigSchema>;
 
-export function OutputNodeComponent({ data }: NodeProps<OrqlyNodeData>) {
+export function OutputNodeComponent({ data, selected }: NodeProps<OrqlyNodeData>) {
   const config = OutputConfigSchema.parse(data.config);
   const Icon = nodeIconMap.output;
 
   return (
-    <BaseNode title="Output" subtitle="core" icon={Icon}>
+    <BaseNode title="Output" subtitle="core" icon={Icon} accent="io" selected={selected}>
       <div className="space-y-1">
-        <p className="text-slate-400">outputKey</p>
-        <p className="break-words text-slate-200">{config.outputKey || "—"}</p>
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">output key</p>
+        <p className="truncate text-foreground">{config.outputKey || "—"}</p>
       </div>
     </BaseNode>
   );
@@ -31,6 +31,7 @@ export const OutputNodeDefinition: NodeDefinition<OutputConfig> = {
   label: "Output",
   icon: "output",
   sidebarGroup: "Outputs",
+  accent: "io",
   description: "Persist or display workflow results.",
   executionMetadata: {
     inputs: [{ name: "result", type: "unknown" }],
@@ -40,4 +41,3 @@ export const OutputNodeDefinition: NodeDefinition<OutputConfig> = {
   defaultConfig: { outputKey: "result" },
   component: OutputNodeComponent
 };
-
